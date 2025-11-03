@@ -113,3 +113,48 @@ let matched = new Set();
 let success = 0;
 let fail = 0;
 let pairs = [];
+
+function startGame() {
+    document.getElementById('gameArea').style.display = '';
+    success = 0;
+    fail = 0;
+    matched.clear();
+    document.getElementById('successCount').textContent = '0';
+    document.getElementById('failCount').textContent = '0';
+
+    
+    pairs = words.slice();
+    shuffle(pairs);
+    pairs = pairs.slice(0, 8);
+
+    
+    const enWords = pairs.map(p => p.en);
+    const huWords = pairs.map(p => p.hu);
+    shuffle(enWords);
+    shuffle(huWords);
+
+    const enCol = document.getElementById('enCol');
+    const huCol = document.getElementById('huCol');
+    enCol.innerHTML = '';
+    huCol.innerHTML = '';
+
+    enWords.forEach(en => {
+        const btn = document.createElement('button');
+        btn.textContent = en;
+        btn.className = 'word-btn';
+        btn.style.display = 'block'; 
+        btn.style.width = '100%';
+        btn.onclick = () => selectEn(btn, en);
+        enCol.appendChild(btn);
+    });
+    huWords.forEach(hu => {
+        const btn = document.createElement('button');
+        btn.textContent = hu;
+        btn.className = 'word-btn';
+        btn.style.display = 'block'; 
+        btn.style.width = '100%';
+        btn.onclick = () => selectHu(btn, hu);
+        huCol.appendChild(btn);
+    });
+}
+
