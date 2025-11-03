@@ -199,5 +199,12 @@ function checkMatch() {
         }, 700);
     }
 }
+document.getElementById('startBtn').onclick = startGame;
+
+
+const style = document.createElement('style');
+style.textContent = `.word-btn { margin: 5px; padding: 8px 16px; font-size: 16px; cursor:pointer; }
+.selected { outline: 2px solid #333; }`;
+document.head.appendChild(style);
 
 
