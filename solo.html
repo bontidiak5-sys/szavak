@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; margin:0;">
+    <h1>Nyelvtanulas</h1>
+    <button id="startBtn">Start</button>
+    <div id="gameArea" style="display:none; margin-top:20px;">
+        <div style="display:flex; gap:40px; justify-content:center;">
+            <div>
+                <h3>Magyar 1</h3>
+                <div id="enCol"></div>
+            </div>
+            <div>
+                <h3>Magyar 2</h3>
+                <div id="huCol"></div>
+            </div>
+        </div>
+        <div style="margin-top:20px;">
+            <span>Sikeres próbák: <span id="successCount">0</span></span>
+            <span style="margin-left:20px;">Sikertelen próbák: <span id="failCount">0</span></span>
+        </div>
+    </div>
+    <script src="solo.js"></script>
+</body>  
+</html>
