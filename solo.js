@@ -158,3 +158,19 @@ function startGame() {
     });
 }
 
+function selectEn(btn, en) {
+    if (matched.has(en)) return;
+    if (selectedEn) selectedEn.classList.remove('selected');
+    selectedEn = btn;
+    btn.classList.add('selected');
+    checkMatch();
+}
+
+function selectHu(btn, hu) {
+    if (matched.has(hu)) return;
+    if (selectedHu) selectedHu.classList.remove('selected');
+    selectedHu = btn;
+    btn.classList.add('selected');
+    checkMatch();
+}
+
