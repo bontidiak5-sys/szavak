@@ -173,4 +173,31 @@ function selectHu(btn, hu) {
     btn.classList.add('selected');
     checkMatch();
 }
+function checkMatch() {
+    if (selectedEn && selectedHu) {
+        const pair = pairs.find(p => p.en === selectedEn.textContent && p.hu === selectedHu.textContent);
+        if (pair) {
+            selectedEn.style.background = 'lightgreen';
+            selectedHu.style.background = 'lightgreen';
+            matched.add(selectedEn.textContent);
+            matched.add(selectedHu.textContent);
+            success++;
+            document.getElementById('successCount').textContent = success;
+        } else {
+            selectedEn.style.background = 'salmon';
+            selectedHu.style.background = 'salmon';
+            fail++;
+            document.getElementById('failCount').textContent = fail;
+        }
+        setTimeout(() => {
+            if (!matched.has(selectedEn.textContent)) selectedEn.style.background = '';
+            if (!matched.has(selectedHu.textContent)) selectedHu.style.background = '';
+            selectedEn.classList.remove('selected');
+            selectedHu.classList.remove('selected');
+            selectedEn = null;
+            selectedHu = null;
+        }, 700);
+    }
+}
+
 
