@@ -125,7 +125,7 @@ function startGame() {
     
     pairs = words.slice();
     shuffle(pairs);
-    pairs = pairs.slice(0, 8);
+    pairs = pairs.slice(0, 10);
 
     
     const enWords = pairs.map(p => p.en);
